@@ -1,0 +1,38 @@
+@host = http://localhost:5080
+@token = local-dev-token
+
+### List users (200)
+GET {{host}}/api/users
+Authorization: Bearer {{token}}
+
+### Create a user (201)
+POST {{host}}/api/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Ada Lovelace", "email": "ada@example.com", "department": "IT" }
+
+### Get one user (200)
+GET {{host}}/api/users/1
+Authorization: Bearer {{token}}
+
+### Update a user (200)
+PUT {{host}}/api/users/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Ada King", "email": "ada@example.com", "department": "HR" }
+
+### Delete a user (204)
+DELETE {{host}}/api/users/1
+Authorization: Bearer {{token}}
+
+### Invalid data (400)
+POST {{host}}/api/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": " ", "email": "not-an-email", "department": "" }
+
+### Missing token (401)
+GET {{host}}/api/users
